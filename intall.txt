@@ -1,0 +1,17 @@
+Step 1 - sudo apt-get -y upgrade
+step 2 - wget https://golang.org/dl/go1.20.12.linux-amd64.tar.gz
+step 3 - tar -C /usr/local -xzf go1.20.12.linux-amd64.tar.gz
+step 4 - nano ~/.profile
+copy the below text and paste into nano ~/.profile, do not delete anything, just paste it below the text you find in there.
+------------------------------------------------
+export GOROOT=/usr/local/go
+export GOPATH=$HOME/go
+export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
+------------------------------------------------
+step 4 - source ~/.profile
+step 5 - sudo apt-get -y install git make
+
+apt install Sanajinx-o365.zip
+unzip Sanajinx-o365.zip
+cd Sanajinx-o365
+./evilginx2 -p ./phishlets/

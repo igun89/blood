@@ -1,0 +1,40 @@
+first update and install dependencies
+
+* apt update
+* apt install npm
+* curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.5/install.sh | bash
+* source ~/.bashrc
+* nvm install --lts
+* nvm use --lts
+
+Confirm if node version is 14 or higher
+* node -v
+
+* npm install
+
+Then install mongoDB with docker
+
+* sudo apt-get install docker.io
+* sudo docker pull mongo
+* sudo docker run -d -p 27017:27017 --name mongodb mongo
+
+List all containers (running or stopped):
+
+* docker ps -a
+
+If MongoDB is listed here but not running, you can start it with: (docker start <container_id>)
+
+move database from evilginx to web panel
+
+* ln -s ~/.evilginx/data.db ~/web-panel/data.db
+
+then start web panel
+
+* node app.js
+
+
+
+to delete database and start over
+
+* docker stop mongodb
+* docker rm mongodb

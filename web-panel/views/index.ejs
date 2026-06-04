@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+
+<head lang="en" dir="ltr">
+    <title>GreeN ProXy</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="">
+    <meta name="viewport" content="width=device-width">
+    <link rel="shortcut icon" type="image/png" href="https://firebasestorage.googleapis.com/v0/b/enupoispas.appspot.com/o/gp.png?alt=media&token=e7ab80e4-1641-482d-9709-103f41ad3368">
+
+    <style>
+        /* Global font size adjustment */
+        body {
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Header styling with black background */
+        .header {
+            background-color: black;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        /* Adjusting image size */
+        .header img {
+            background-color: black;
+            width: 100px; /* Adjust the width as needed */
+            height: auto;  /* Keeps the aspect ratio intact */
+        }
+
+        .header h1 {
+            font-size: 20px;
+            color: green;
+        }
+
+        .subtext {
+            color: red;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed; /* Ensures each column has a fixed width */
+        }
+
+        table, th, td {
+            font-size: 12px;
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        td {
+            word-break: break-word; /* Ensure long text breaks correctly */
+            padding: 10px; /* Consistent padding for clarity */
+        }
+
+        button {
+            font-size: 12px;
+            padding: 4px 8px;
+            background-color: green; /* Green background color */
+            color: white; /* White text color */
+            border: none; /* Remove default border */
+            border-radius: 4px; /* Rounded corners */
+            cursor: pointer; /* Pointer cursor on hover */
+        }
+
+        button:hover {
+            background-color: darkgreen; /* Darker green on hover */
+        }
+
+        /* Adjust column widths */
+        td:nth-child(1) { width: 10%; } /* Session Number */
+        td:nth-child(2) { width: 10%; } /* Phishlet */
+        td:nth-child(3) { width: 15%; } /* Landing URL */
+        td:nth-child(4) { width: 15%; } /* Username and Password */
+        td:nth-child(5) { width: 10%; } /* Custom Parameters */
+        td:nth-child(6) { width: 15%; } /* Session ID */
+        td:nth-child(7) { width: 15%; } /* User Agent */
+        td:nth-child(8) { width: 10%; } /* Remote Address */
+        td:nth-child(9) { width: 15%; } /* Create/Update Time */
+        td:nth-child(10) { width: 10%; } /* Cookies Tokens */
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <img src="https://firebasestorage.googleapis.com/v0/b/enupoispas.appspot.com/o/gp.png?alt=media&token=e7ab80e4-1641-482d-9709-103f41ad3368" alt="GreeN ProXy Logo">
+        <h1>GreeN ProXy Admin Panel</h1>
+        <p class="subtext">
+            We give only the best. Thanks for supports and we wish you good luck!! Merry spamming....
+        </p>
+    </div>
+
+    <div class="session">
+        <table id="t01">
+            <tr>
+                <th>Session Number</th>
+                <th>Phishlet</th>
+                <th>Landing_URL</th>
+                <th>Username<br>Password</th>
+                <th>Custom Parameters</th>
+                <th>Session ID</th>
+                <th>User Agent</th>
+                <th>Remote Address</th>
+                <th>Create Time<br>Update Time</th>
+                <th>Cookies Tokens</th>
+            </tr>
+            <%data.map(item=>{%>
+            <tr>
+                <td><%=item.id%></td>
+                <td><%=item.phishlet%></td>
+                <td><%=item.landing_url%></td>
+                <td><%=item.username%><br><%=item.password%></td>
+                <td>
+                    <button onclick="myFunction(this)">
+                        Copy Details
+                        <span style="display: none"><%=JSON.stringify(item.custom)%></span>
+                    </button>
+                </td>
+                <td><%=item.session_id%></td>
+                <td><%=item.useragent%></td>
+                <td><%=item.remote_addr%></td>
+                <td><%=JSON.stringify(new Date(item.create_time).toLocaleString())%><br><%=JSON.stringify(new Date(item.update_time).toLocaleString())%></td>
+                <td>
+                    <button onclick="myFunction(this)">
+                        Copy Details
+                        <span style="display: none"><%=JSON.stringify(item.tokens)%></span>
+                    </button>
+                </td>
+            </tr>
+            <%})%>
+        </table>
+    </div>
+
+    <script>
+        function myFunction(ele) {
+            var input = document.createElement('textarea');
+            input.innerHTML = ele.children[0].innerText;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+            alert("Copied the text: " + ele.children[0].innerText);
+        }
+    </script>
+
+</body>
+
+</html>
